@@ -1,0 +1,111 @@
+.container-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #2f5ab8 5%, #3e0477 100%);
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 37px;
+  color: white;
+}
+
+.title {
+  font-size: 37px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 16px;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+.input-container {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px #ffffff54;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  outline: none; /*contorno padrão do navegador */
+  border-color: #dfc322;
+}
+
+.input-hint {
+  display: block;
+  margin-top: 10px;
+  color: #324200;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.button-container {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+  
+}
+
+.btt {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: block;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  min-width: 150px;
+  justify-content: center;
+}
+
+.btt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(71, 0, 0, 0.151);
+}
+
+/* Efeito ao clicar no botao*/
+.btt:active {
+  transform: translateY(0);
+}
+
+.btt-primary {
+  background: linear-gradient(135deg, #e6d00f 0%, #d16c31 100%);
+}
+
+.btt-secondary {
+   background: #3d3c3c; /* Fundo cinza claro */
+    color: #333;
+}
+
