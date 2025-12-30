@@ -40,11 +40,12 @@ export default function Contador() {
   const KeyEnter = (event) => {
     if (event.key === "Enter") {
       fazerConta();
-      limparTudo();
+      setInicio("");
+      setFim("");
+      setPassos("");
     }
   };
- 
-  
+
   return (
     <div className="container-main">
       <header className="header">
@@ -98,68 +99,74 @@ export default function Contador() {
           className=" btt btt-primary"
           onClick={() => {
             fazerConta();
-             setInicio("");
-              setFim("");
-              setPassos("");
+            setInicio("");
+            setFim("");
+            setPassos("");
           }}
         >
           <span className="btt-icon">▶️</span>
           Contar
         </button>
 
-          {/* Limpar Tudo */}
-        <button className="btt btt-secondary" onClick={() => setResultado([])}>
+        {/* Limpar Tudo */}
+        <button
+          className="btt btt-secondary"
+          onClick={() => {
+            setResultado([]);
+            setInicio("");
+            setFim("");
+            setPassos("");
+          }}
+        >
           <span className="btt-icon">🗑️</span>
           Limpar Tudo
         </button>
       </div>
 
-          {/*Lógica da conta */}
+      {/*Lógica da conta */}
       {resultado.length > 0 && (
         <div className="results-container">
           <div className="results-header">
             <h2 className="results-title">
-                <span className="results-icon">📊</span>
-                Resultado:
+              <span className="results-icon">📊</span>
+              Resultado:
             </h2>
             <div className="results-info">
               <span className="info-bagde">Inicio: {inicio}</span>
               <span className="info-badge">Fim: {fim}</span>
               <span className="info-badge">Passo: {passos}</span>
-              <span className="info-badge">Total: {resultado.length} números</span>
-
+              <span className="info-badge">
+                Total: {resultado.length} números
+              </span>
             </div>
           </div>
 
-          <div className="numbers-container"> 
+          <div className="numbers-container">
             {resultado.map((numero, index) => (
-            <div key={index} className="number-card">
-              {/* <span className="number-index">{index + 1}</span> */}
-              <span className="number-value">{numero}</span>
-              {index < resultado.length -1 && (
-                <span className="number-arrow">→</span>
-              )}
-            </div>
-
+              <div key={index} className="number-card">
+                {/* <span className="number-index">{index + 1}</span> */}
+                <span className="number-value">{numero}</span>
+                {index < resultado.length - 1 && (
+                  <span className="number-arrow">→</span>
+                )}
+              </div>
             ))}
           </div>
 
-            <div className="results-footer">
-              <p className="sequence-text"> 
-                Sequência completa:
-                <span>
-                  {resultado.map((num, idx) => (
-                    <span key={idx}>
-                      {num}
-                      {idx < resultado.length -1 ? "→" : ""}
-                    </span>
-                  ))}
-                </span>
-              </p>
-            </div>
-
+          <div className="results-footer">
+            <p className="sequence-text">
+              Sequência completa:
+              <span>
+                {resultado.map((num, idx) => (
+                  <span key={idx}>
+                    {num}
+                    {idx < resultado.length - 1 ? "→" : ""}
+                  </span>
+                ))}
+              </span>
+            </p>
+          </div>
         </div>
-
       )}
     </div>
   );
